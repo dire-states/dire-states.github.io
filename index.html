@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>dire-states</title>
-  <meta name="description" content="Filecoin network tools and data: sector-spiegel shows how long Filecoin sectors live and when the network runs out of them; message-mix shows what the chain is doing, by message type; fil-release shows when locked FIL is released; public-mpool shows what is waiting in the mainnet mempool right now.">
+  <meta name="description" content="Filecoin network tools and data: sector-spiegel shows how long Filecoin sectors live and when the network runs out of them; message-mix shows what the chain is doing, by message type; fil-release shows when locked FIL is released; public-mpool shows what is waiting in the mainnet mempool right now; the blog has notes written from the data behind them.">
   <!-- Link previews (Slack, social sites). The image is a 1200×630 PNG; previews don't render SVG. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dire-states">
@@ -115,6 +115,24 @@
   <main>
     <h1>dire-states</h1>
     <p class="tagline">Tools and open data for the Filecoin network.</p>
+
+    <section class="card">
+      <h2>blog</h2>
+      <p>
+        Notes on the Filecoin network, written from the data behind these tools: who runs the
+        miners, how much capacity is registered, and what changes from week to week.
+      </p>
+
+      <!-- Filled from the blog's feed; the card works without it. -->
+      <p class="snapshot" id="blog-latest" hidden>Latest: <a id="blog-link"></a>, <span id="blog-date"></span></p>
+
+      <a class="open" href="/blog/">Read the blog</a>
+
+      <ul class="links">
+        <li>Source: <a href="https://github.com/dire-states/blog">dire-states/blog</a></li>
+        <li>Feed: <a href="/blog/feed.xml">feed.xml</a></li>
+      </ul>
+    </section>
 
     <section class="card">
       <h2>sector-spiegel</h2>
@@ -231,11 +249,25 @@
     </section>
 
     <footer>
-      <a href="/blog/">Blog</a> · <a href="https://github.com/dire-states">github.com/dire-states</a>
+      <a href="https://github.com/dire-states">github.com/dire-states</a>
     </footer>
   </main>
 
   <script>
+    // Newest post from the blog's Atom feed (entries are newest first).
+    fetch('/blog/feed.xml')
+      .then((res) => (res.ok ? res.text() : Promise.reject(res.status)))
+      .then((xml) => {
+        const entry = new DOMParser().parseFromString(xml, 'application/xml').querySelector('entry')
+        const link = document.getElementById('blog-link')
+        link.textContent = entry.querySelector('title').textContent
+        link.href = new URL(entry.querySelector('link').getAttribute('href')).pathname
+        document.getElementById('blog-date').textContent = new Date(entry.querySelector('published').textContent)
+          .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+        document.getElementById('blog-latest').hidden = false
+      })
+      .catch(() => {})
+
     // Headline numbers from the latest mainnet snapshot (epochs are 30 s after genesis).
     fetch('/filecoin-sector-spiegel-data-main/miners.json')
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))

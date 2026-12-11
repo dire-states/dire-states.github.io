@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>dire-states</title>
-  <meta name="description" content="Filecoin network tools and data: sector-spiegel shows how long Filecoin sectors live and when the network runs out of them; message-mix shows what the chain is doing, by message type; fil-release shows when locked FIL is released; public-mpool shows what is waiting in the mainnet mempool right now; the blog has notes written from the data behind them.">
+  <meta name="description" content="Filecoin network tools and data: sector-spiegel shows how long Filecoin sectors live and when the network runs out of them; message-mix shows what the chain is doing, by message type; fil-release shows when locked FIL is released; public-mpool shows what is waiting in the mainnet mempool right now; filthy explores the chain and decodes actor state on demand; the blog has notes written from the data behind them.">
   <!-- Link previews (Slack, social sites). The image is a 1200×630 PNG; previews don't render SVG. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="dire-states">
   <meta property="og:url" content="https://dire-states.github.io/">
   <meta property="og:title" content="dire-states: tools and open data for the Filecoin network">
-  <meta property="og:description" content="sector-spiegel: how long Filecoin sectors live. message-mix: what the chain is doing, by message type. fil-release: when locked FIL unlocks. public-mpool: what's waiting in the mainnet mempool right now.">
+  <meta property="og:description" content="sector-spiegel: how long Filecoin sectors live. message-mix: what the chain is doing, by message type. fil-release: when locked FIL unlocks. public-mpool: what's waiting in the mainnet mempool right now. filthy: the chain and its actor state, decoded on demand.">
   <meta property="og:image" content="https://dire-states.github.io/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -246,6 +246,25 @@
 
       <ul class="links">
         <li>Source: <a href="https://github.com/dire-states/filecoin-public-mpool">dire-states/filecoin-public-mpool</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>filthy</h2>
+      <p>
+        What is on chain right now? filthy is a chain explorer in one page, loaded on demand from
+        Glif's public nodes. It lists the latest tipsets, opens their messages with params, return
+        values and events decoded, and shows any actor's state. Built-in actor state is decoded in
+        the browser down to its collections, such as a miner's sectors and deadlines, market deals
+        or datacap balances.
+      </p>
+      <p class="snapshot">Live only: nothing is stored, every view is read from the node when you open it.</p>
+
+      <a class="open" href="/filthy/#ep=glif-main">Open mainnet</a>
+      <a class="open secondary" href="/filthy/#ep=glif-calib">Open calibnet</a>
+
+      <ul class="links">
+        <li>Source: <a href="https://github.com/dire-states/filthy">dire-states/filthy</a></li>
       </ul>
     </section>
 
